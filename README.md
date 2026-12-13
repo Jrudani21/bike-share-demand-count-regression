@@ -94,6 +94,13 @@ The variance is **833× the mean**  massive overdispersion. Linear regression as
 
 ---
 
+## Reproducibility
+
+- Python packages are pinned in `requirements.txt` (tested on Python 3.12): `pip install -r requirements.txt`.
+- Both scripts use a fixed seed (42) and create `figures/` themselves.
+- Running `bikeshare_analysis.R` writes `R_session_info.txt` with the R and package versions used. Commit it after a run to record them.
+- CI (`.github/workflows/ci.yml`) lints the Python and runs the Python script end to end on every push and PR.
+
 ## Key Results
 
 ### Overdispersion
