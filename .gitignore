@@ -1,0 +1,17 @@
+# Raw data and generated outputs stay out of version control
+data/
+figures/
+output/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Python
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

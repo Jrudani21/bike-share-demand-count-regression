@@ -157,7 +157,7 @@ source("bikeshare_analysis.R")
 
 ### Python
 ```bash
-pip install pandas numpy matplotlib seaborn statsmodels
+pip install -r requirements.txt
 python bikeshare_analysis.py
 ```
 
