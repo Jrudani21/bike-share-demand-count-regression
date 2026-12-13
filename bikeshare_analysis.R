@@ -17,6 +17,8 @@ library(MASS)       # glm.nb() for negative binomial
 library(broom)
 library(car)
 library(AER)        # dispersiontest()
+set.seed(42)  # reproducibility: fixed seed for anything stochastic
+dir.create("figures", showWarnings = FALSE)
 
 # ── 1. Load Data ─────────────────────────────────────────────
 day  <- read.csv("data/day.csv")
@@ -198,3 +200,6 @@ cat("• Winter (reference season) has the fewest rentals\n")
 cat("• Each +1 unit temp (~41°C): large positive effect\n")
 cat("• Light rain: ~51% fewer rentals vs clear (IRR 0.49)\n")
 cat("• High humidity: reduces rentals\n")
+
+# Record the exact R and package versions used for this run.
+writeLines(capture.output(sessionInfo()), "R_session_info.txt")

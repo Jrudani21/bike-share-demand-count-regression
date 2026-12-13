@@ -1,0 +1,29 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  lint-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt ruff
+      # Errors only (syntax, undefined names), not style.
+      - name: Lint
+        run: ruff check --select E9,F63,F7,F82 .
+      - name: Fetch data (UCI)
+
+          mkdir -p data
+          curl -sSfL -o /tmp/bike.zip https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip
+          unzip -o /tmp/bike.zip day.csv hour.csv -d data      - name: Smoke run
+        env:
+          MPLBACKEND: Agg
+        run: python bikeshare_analysis.py
