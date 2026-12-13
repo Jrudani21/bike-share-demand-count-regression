@@ -20,10 +20,11 @@ jobs:
       - name: Lint
         run: ruff check --select E9,F63,F7,F82 .
       - name: Fetch data (UCI)
-
+        run: |
           mkdir -p data
           curl -sSfL -o /tmp/bike.zip https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip
-          unzip -o /tmp/bike.zip day.csv hour.csv -d data      - name: Smoke run
+          unzip -o /tmp/bike.zip day.csv hour.csv -d data
+      - name: Smoke run
         env:
           MPLBACKEND: Agg
         run: python bikeshare_analysis.py
